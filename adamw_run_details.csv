@@ -1,0 +1,11 @@
+run_id,model_answer,expected_answer,status,error_type
+1,5e-06,1e-05,fail,calculation_error
+2,1e-05,1e-05,pass,none
+3,1e-05,1e-05,pass,none
+4,1e-05,1e-05,pass,none
+5,1e-05,1e-05,pass,none
+6,1e-05,1e-05,pass,none
+7,1e-05,1e-05,pass,none
+8,5e-06,1e-05,fail,calculation_error
+9,1e-05,1e-05,pass,none
+10,1e-05,1e-05,pass,none

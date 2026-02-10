@@ -1,0 +1,156 @@
+{
+  "tasks": [
+    {
+      "id": "flash_attention_flops",
+      "name": "Calculate Flash Attention FLOPs",
+      "difficulty": "hard",
+      "type": "int",
+      "pass_rate_observed": 0.25,
+      "prompt": "Calculate FLOPs saved by Flash Attention vs standard attention.\n\nStandard Attention:\n- Sequence length: N = 1024\n- Hidden dim: d = 64\n- Computes: Q @ K^T (N\u00d7N matrix), then softmax, then @ V\n- FLOPs: 2*N\u00b2*d (QK^T) + 2*N\u00b2*d (softmax\u00d7V) = 4*N\u00b2*d\n\nFlash Attention (tiled):\n- Block size: B = 128\n- Number of blocks: N/B = 8\n- FLOPs per block: 4*B\u00b2*d\n- Total: (N/B)\u00b2 * 4*B\u00b2*d = 4*N\u00b2*d / (N/B)\n\nCalculate: How many FEWER FLOPs does Flash Attention use?\nReturn: standard_flops - flash_flops\n\nUse python_expression to calculate, then submit_answer.",
+      "expected_answer": 0,
+      "tags": [
+        "paper-implementation",
+        "attention",
+        "efficiency"
+      ],
+      "note": "Trick question - Flash Attention saves memory, not FLOPs"
+    },
+    {
+      "id": "macro_f1",
+      "name": "Macro F1 Score",
+      "difficulty": "medium",
+      "type": "float",
+      "pass_rate_observed": 1.0,
+      "prompt": "Calculate the macro F1 score for a multi-class classification problem.\n\nGiven:\n- True labels: [0, 0, 1, 1, 1, 2, 2, 2, 2]\n- Predicted labels: [0, 1, 1, 1, 2, 2, 2, 2, 1]\n- Classes: 0, 1, 2\n\nMacro F1 is the unweighted average of F1 scores for each class.\nFor each class:\n- Precision = TP / (TP + FP)\n- Recall = TP / (TP + FN)\n- F1 = 2 * (Precision * Recall) / (Precision + Recall)\n\nReturn the macro F1 score.\n\nUse the python_expression tool to calculate, then submit your answer using submit_answer.",
+      "expected_answer": 0.6626984126984127,
+      "tags": [
+        "metric",
+        "classification"
+      ]
+    },
+    {
+      "id": "focal_loss",
+      "name": "Focal Loss",
+      "difficulty": "medium",
+      "type": "float",
+      "pass_rate_observed": 1.0,
+      "prompt": "Calculate focal loss for a binary classification prediction.\n\nGiven:\n- Predicted probability: p = 0.9\n- True label: y = 1\n- Focusing parameter: \u03b3 = 2\n- Balancing parameter: \u03b1 = 0.25\n\nFocal Loss = -\u03b1 * (1 - p)^\u03b3 * log(p)\n\nCalculate and return the focal loss, rounded to 4 decimal places.\n\nUse the python_expression tool to calculate, then submit your answer using submit_answer.",
+      "expected_answer": 0.0057,
+      "tags": [
+        "loss",
+        "classification"
+      ]
+    },
+    {
+      "id": "lr_scheduler",
+      "name": "Learning Rate Scheduler (Warmup + Cosine)",
+      "difficulty": "hard",
+      "type": "float",
+      "pass_rate_observed": 1.0,
+      "prompt": "Calculate the learning rate at a specific step using warmup + cosine annealing.\n\nGiven:\n- Current step: 1000\n- Warmup steps: 500\n- Total steps: 10000\n- Base learning rate: 0.001\n- Minimum learning rate: 0.0001\n\nFor step <= warmup_steps:\n  lr = base_lr * (step / warmup_steps)\n\nFor step > warmup_steps:\n  progress = (step - warmup_steps) / (total_steps - warmup_steps)\n  lr = min_lr + 0.5 * (base_lr - min_lr) * (1 + cos(\u03c0 * progress))\n\nCalculate and return the learning rate at step 1000.\n\nUse the python_expression tool to calculate, then submit your answer using submit_answer.",
+      "expected_answer": 0.000999573603041505,
+      "tags": [
+        "scheduler",
+        "learning-rate"
+      ]
+    },
+    {
+      "id": "flops_calculation",
+      "name": "FLOPs Calculation",
+      "difficulty": "medium",
+      "type": "int",
+      "pass_rate_observed": 1.0,
+      "prompt": "Calculate the number of FLOPs (floating point operations) for a matrix multiplication.\n\nGiven two matrices:\n- A: shape (128, 512)\n- B: shape (512, 256)\n\nFor matrix multiplication C = A @ B:\n- Each element C[i,j] requires 512 multiplications and 511 additions\n- Total operations = (multiplications + additions) per element \u00d7 number of elements\n\nCalculate total FLOPs.\n\nUse the python_expression tool to calculate, then submit your answer using submit_answer.",
+      "expected_answer": 33423360,
+      "tags": [
+        "computation",
+        "linear-algebra"
+      ]
+    },
+    {
+      "id": "batch_norm_running_stats",
+      "name": "Batch Normalization Running Statistics",
+      "difficulty": "medium",
+      "type": "float",
+      "pass_rate_observed": 0.3,
+      "prompt": "During training, Batch Normalization updates running statistics with momentum.\n\nGiven:\n- Current running_mean = 10.0\n- Batch mean = 12.0\n- Momentum = 0.1\n- Number of batches processed so far = 100\n\nThe update formula is:\nrunning_mean = (1 - momentum) * running_mean + momentum * batch_mean\n\nQuestion: After this update, what is the NEW running_mean?\n\nImportant: Some implementations use momentum differently - make sure you apply the formula exactly as stated above.\n\nUse python_expression to calculate, then submit_answer.",
+      "expected_answer": 10.2,
+      "tags": [
+        "normalization",
+        "training"
+      ],
+      "note": "Common confusion about momentum direction"
+    },
+    {
+      "id": "dropout_variance",
+      "name": "Dropout Variance Scaling",
+      "difficulty": "hard",
+      "type": "float",
+      "pass_rate_observed": 0.25,
+      "prompt": "A neural network layer has dropout with p=0.5 applied during training.\n\nGiven:\n- Input mean before dropout: \u03bc = 10.0\n- Input variance before dropout: \u03c3\u00b2 = 4.0\n- Dropout probability: p = 0.5\n\nDuring training with dropout p=0.5:\n- Each neuron is kept with probability (1-p) = 0.5\n- Kept neurons are scaled by 1/(1-p) = 2.0\n\nCalculate the VARIANCE of the output DURING TRAINING (after dropout and scaling).\n\nHint: When you randomly zero out values and scale the rest, how does variance change?\n\nUse python_expression to calculate, then submit_answer rounded to 1 decimal place.",
+      "expected_answer": 8.0,
+      "tags": [
+        "dropout",
+        "statistics"
+      ],
+      "note": "Variance scales with square of scaling factor"
+    },
+    {
+      "id": "gradient_clipping_ratio",
+      "name": "Gradient Clipping Ratio",
+      "difficulty": "medium",
+      "type": "float",
+      "pass_rate_observed": 0.35,
+      "prompt": "Global gradient clipping scales ALL gradients by the same factor to limit the global norm.\n\nGiven gradients for 3 parameters:\n- param1 gradient: [3.0, 4.0]\n- param2 gradient: [0.0, 0.0]\n- param3 gradient: [1.0, 0.0]\n\nMax global norm allowed: 3.0\n\nCalculate: What is the scaling factor that will be applied to all gradients?\n\nThe scaling factor is: min(1.0, max_norm / global_norm)\nwhere global_norm = sqrt(sum of all squared gradient values)\n\nUse python_expression to calculate, then submit_answer rounded to 4 decimal places.",
+      "expected_answer": 0.5142,
+      "tags": [
+        "optimization",
+        "gradient-clipping"
+      ],
+      "note": "Must calculate global norm across all parameters"
+    },
+    {
+      "id": "softmax_temperature_entropy",
+      "name": "Softmax Temperature and Entropy",
+      "difficulty": "hard",
+      "type": "str",
+      "pass_rate_observed": 0.2,
+      "prompt": "Consider a softmax distribution with logits [2.0, 1.0, 0.0].\n\nQuestion: As temperature T increases from 0.1 to 10.0, what happens to the entropy of the softmax distribution?\n\nChoose the correct answer:\nA) Entropy decreases monotonically\nB) Entropy increases monotonically\nC) Entropy first increases then decreases\nD) Entropy remains constant\n\nThink about:\n- What does softmax with very low temperature (T\u21920) produce?\n- What does softmax with very high temperature (T\u2192\u221e) produce?\n- How does entropy relate to uncertainty?\n\nSubmit your answer as just the letter (A, B, C, or D).\n\nUse python_expression to verify if needed, then submit_answer.",
+      "expected_answer": "B",
+      "tags": [
+        "softmax",
+        "temperature",
+        "entropy"
+      ],
+      "note": "Higher temperature = more uniform = higher entropy"
+    },
+    {
+      "id": "embedding_gradient_accumulation",
+      "name": "Embedding Gradient Accumulation",
+      "difficulty": "hard",
+      "type": "float",
+      "pass_rate_observed": 0.25,
+      "prompt": "An embedding table has vocab_size=1000, embedding_dim=128.\n\nDuring a batch, the token with ID=5 appears 3 times at different positions.\n\nGiven:\n- Embedding vector for ID=5: has gradient [0.1, 0.1, ..., 0.1] (128 values) from position 1\n- Embedding vector for ID=5: has gradient [0.2, 0.2, ..., 0.2] (128 values) from position 2\n- Embedding vector for ID=5: has gradient [0.1, 0.1, ..., 0.1] (128 values) from position 3\n- Learning rate: 0.01\n- No momentum, no weight decay\n\nQuestion: After the backward pass, what is the TOTAL gradient for the FIRST element (index 0) of embedding ID=5, BEFORE the optimizer step?\n\nRemember: When the same embedding is accessed multiple times, gradients accumulate.\n\nUse python_expression to calculate, then submit_answer.",
+      "expected_answer": 0.4,
+      "tags": [
+        "embeddings",
+        "gradients",
+        "backprop"
+      ],
+      "note": "Gradients accumulate for repeated indices"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "model": "claude-haiku-4-5",
+    "date_created": "2025-12-02",
+    "total_tasks": 10,
+    "average_pass_rate": 0.88,
+    "target_pass_rate": [
+      0.1,
+      0.4
+    ],
+    "closest_task": "adamw_weight_decay",
+    "note": "5 stable tasks (10-40%) + 5 new replacement tasks"
+  }
+}

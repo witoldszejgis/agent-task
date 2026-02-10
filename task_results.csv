@@ -1,0 +1,11 @@
+task_id,task_name,pass_rate,num_runs,expected_type,difficulty_level,has_formula,num_steps,inspiration
+1,Gradient Clipping (L2 Norm),100,10,list,easy,true,3,original
+2,Adam Bias Correction,100,10,float,easy,true,2,original
+3,Macro F1 Score,100,10,float,medium,false,4,original
+4,Focal Loss,100,10,float,medium,false,3,original
+5,LR Scheduler (Warmup+Cosine),100,10,float,hard,false,4,original
+6,Transformer Parameter Count,100,10,int,hard,false,5,original
+7,FLOPs Calculation,100,10,int,medium,true,3,original
+8,AdamW Weight Decay,80,10,float,hard,true,3,original
+9,Dataset Cleaning (Median),100,10,float,medium,false,4,task.md_example
+10,Python Keyword Validation,0,10,list,hard,false,3,SWE-bench_Pro
